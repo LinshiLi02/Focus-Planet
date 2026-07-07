@@ -1,0 +1,397 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-top: #f5f0ff;
+  --bg-bottom: #e8f4f8;
+  --card: rgba(255, 255, 255, 0.82);
+  --card-border: rgba(255, 255, 255, 0.9);
+  --text: #4a4a6a;
+  --text-soft: #8b8ba8;
+  --accent: #b8a9e8;
+  --accent-deep: #9b8ad4;
+  --work: #f4a6b8;
+  --break: #a8d8ea;
+  --planet-base: #c8e6c9;
+  --planet-shadow: #81c784;
+  --shadow: 0 8px 32px rgba(155, 138, 212, 0.12);
+  --radius: 20px;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 55%, #fef9f3 100%);
+  overflow-x: hidden;
+}
+
+/* ── starfield ── */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(180, 160, 220, 0.5) 50%, transparent 50%),
+    radial-gradient(1px 1px at 30% 65%, rgba(180, 160, 220, 0.4) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 55% 15%, rgba(200, 180, 240, 0.5) 50%, transparent 50%),
+    radial-gradient(1px 1px at 75% 40%, rgba(180, 160, 220, 0.35) 50%, transparent 50%),
+    radial-gradient(1px 1px at 90% 80%, rgba(180, 160, 220, 0.4) 50%, transparent 50%),
+    radial-gradient(1px 1px at 20% 90%, rgba(200, 180, 240, 0.3) 50%, transparent 50%);
+  z-index: 0;
+}
+
+/* ── layout ── */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── header ── */
+.header {
+  text-align: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+  animation: float 4s ease-in-out infinite;
+}
+
+.header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, var(--accent-deep), var(--work));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+/* ── timer card ── */
+.timer-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.phase-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s;
+}
+
+.phase-label.work {
+  color: var(--work);
+}
+
+.phase-label.break {
+  color: #6bb8d4;
+}
+
+.timer-display {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-progress {
+  height: 6px;
+  background: rgba(184, 169, 232, 0.2);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.timer-progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--work));
+  transition: width 0.4s ease;
+}
+
+.timer-progress-bar.break {
+  background: linear-gradient(90deg, var(--break), #7ec8e3);
+}
+
+/* ── buttons ── */
+.controls {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-deep), var(--work));
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(155, 138, 212, 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(155, 138, 212, 0.45);
+}
+
+.btn-secondary {
+  background: rgba(184, 169, 232, 0.25);
+  color: var(--accent-deep);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(184, 169, 232, 0.38);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-soft);
+  border: 1.5px solid rgba(139, 139, 168, 0.25);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: rgba(139, 139, 168, 0.45);
+  color: var(--text);
+}
+
+/* ── stats ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1rem 0.5rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  color: var(--text-soft);
+  line-height: 1.3;
+}
+
+/* ── planet ── */
+.planet-section {
+  text-align: center;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.week-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 99px;
+  background: rgba(184, 169, 232, 0.2);
+  color: var(--accent-deep);
+}
+
+.planet-scene {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto;
+}
+
+.planet-glow {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 169, 232, 0.25) 0%, transparent 70%);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.planet {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #d4edda 0%, var(--planet-base) 45%, var(--planet-shadow) 100%);
+  box-shadow:
+    inset -8px -12px 24px rgba(56, 120, 70, 0.2),
+    0 12px 40px rgba(129, 199, 132, 0.35);
+  overflow: hidden;
+}
+
+.planet-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 30% 18% at 60% 70%, rgba(139, 195, 74, 0.3) 0%, transparent 100%),
+    radial-gradient(ellipse 20% 12% at 30% 55%, rgba(129, 199, 132, 0.25) 0%, transparent 100%);
+}
+
+.flowers {
+  position: absolute;
+  inset: 0;
+}
+
+.flower {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  animation: bloom 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  cursor: default;
+}
+
+.flower svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
+}
+
+.planet-hint {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+/* ── toast ── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  background: rgba(74, 74, 106, 0.88);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.7rem 1.4rem;
+  border-radius: 99px;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 100;
+  white-space: nowrap;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── animations ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes bloom {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+/* ── responsive ── */
+@media (max-width: 380px) {
+  .timer-display {
+    font-size: 2.8rem;
+  }
+
+  .stat-value {
+    font-size: 1.3rem;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    flex: 1 1 auto;
+    min-width: 80px;
+  }
+}

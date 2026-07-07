@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Planet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🪐</span>
+        <h1>Focus Planet</h1>
+      </div>
+      <p class="tagline">专注 52 分钟 · 休息 17 分钟 · 种下你的花朵</p>
+    </header>
+
+    <section class="timer-card" aria-label="专注计时器">
+      <p class="phase-label" id="phaseLabel">准备开始</p>
+      <div class="timer-display" id="timerDisplay">52:00</div>
+      <div class="timer-progress">
+        <div class="timer-progress-bar" id="progressBar"></div>
+      </div>
+      <div class="controls">
+        <button class="btn btn-primary" id="btnStart" type="button">Start</button>
+        <button class="btn btn-secondary" id="btnPause" type="button" disabled>Pause</button>
+        <button class="btn btn-ghost" id="btnReset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="统计数据">
+      <div class="stat-card">
+        <span class="stat-value" id="todaySlots">0</span>
+        <span class="stat-label">今日 Slot</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="todayMinutes">0</span>
+        <span class="stat-label">今日工作（分钟）</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="weekSlots">0</span>
+        <span class="stat-label">本周 Slot</span>
+      </div>
+    </section>
+
+    <section class="planet-section" aria-label="本周小星球">
+      <div class="section-header">
+        <h2>本周小星球</h2>
+        <span class="week-badge" id="weekBadge">—</span>
+      </div>
+      <div class="planet-scene">
+        <div class="planet-glow" aria-hidden="true"></div>
+        <div class="planet" id="planet">
+          <div class="planet-surface" aria-hidden="true"></div>
+          <div class="flowers" id="flowers"></div>
+        </div>
+      </div>
+      <p class="planet-hint" id="planetHint">完成一个 Slot，星球上就会开出一朵花</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
